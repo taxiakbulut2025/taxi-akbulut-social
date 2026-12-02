@@ -8,5 +8,9 @@
   "instagram": false,
   "facebook": false,
   "linkedin": true,
-  "motiv": "li-m24-fuer-labore"
+  "motiv": "li-m24-fuer-labore",
+  "linkedin_id": "urn:li:share:7533933418321997826",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7533933418321997826/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-02T17:41+01:00",
+  "linkedin_comment_error_reported": true
 }
