@@ -8,5 +8,12 @@
   "motiv": "t06-drei-schritte",
   "story": true,
   "story_image": "stories/2026-12-03-t06-drei-schritte.jpg",
-  "alt_text": "Werbebild Taxi Akbulut: „In drei Schritten.“ mit Checkliste zur Online-Buchung."
+  "alt_text": "Werbebild Taxi Akbulut: „In drei Schritten.“ mit Checkliste zur Online-Buchung.",
+  "instagram_id": "18149906218603630",
+  "story_id": "17994056619086562",
+  "facebook_id": "265217663586904_1793812025930886",
+  "linkedin_id": "urn:li:share:7534326404847407104",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7534326404847407104/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-03T19:42+01:00",
+  "linkedin_comment_error_reported": true
 }
