@@ -91,10 +91,14 @@ Geplante Posts (Themen-Tage: Mo Taxi Tübingen · Di Krankenfahrten · Mi Flugha
 2026-12-13 18:00 So | chauffeurservice | c08-wagen-anlass
 2026-12-14 18:00 Mo | taxi-tuebingen  | taxi-ueber-700-bewertungen
 2026-12-15 18:00 Di | krankenfahrten  | k10-angehoerige
+2026-12-15 19:00 Di | reel (ch)       | ch-guter-chauffeur (@xderchauffeurx)
 2026-12-16 18:00 Mi | flughafen       | f05-flug-verschoben
 2026-12-17 18:00 Do | ferntaxi        | t09-termin-andere-stadt
+2026-12-17 19:00 Do | chauffeurservice (ch) | c17-ihr-gast-wird-erwartet (@xderchauffeurx)
 2026-12-18 18:00 Fr | medizinkurier   | medizinkurier
+2026-12-19 11:00 Sa | reel            | ch-deutschlandweit (@xderchauffeurx)
 2026-12-20 18:00 So | chauffeurservice | c09-seit-1986
+2026-12-21 18:00 Mo | taxi-tuebingen  | zu-siebt-unterwegs
 2026-12-22 18:00 Di | krankenfahrten  | rollstuhl
 2026-12-23 18:00 Mi | flughafen       | fahrzeugwahl-gepaeck
 2026-12-29 18:00 Di | krankenfahrten  | k06-privat-versichert
