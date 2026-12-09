@@ -8,5 +8,12 @@
   "motiv": "crew-transfer",
   "story": true,
   "story_image": "stories/2026-12-09-crew-transfer.jpg",
-  "alt_text": "Werbebild Crew-Transfer Flughafen Stuttgart: „Ihr Dienst beginnt im Cockpit. Nicht im Stau.“"
+  "alt_text": "Werbebild Crew-Transfer Flughafen Stuttgart: „Ihr Dienst beginnt im Cockpit. Nicht im Stau.“",
+  "instagram_id": "17947518009390610",
+  "story_id": "18008812395001961",
+  "facebook_id": "265217663586904_1801281745183914",
+  "linkedin_id": "urn:li:share:7536476398660571137",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7536476398660571137/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-09T18:05+01:00",
+  "linkedin_comment_error_reported": true
 }
