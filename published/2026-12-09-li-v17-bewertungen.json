@@ -8,5 +8,10 @@
   "instagram": false,
   "facebook": false,
   "linkedin": true,
-  "motiv": "li-v17-bewertungen"
+  "motiv": "li-v17-bewertungen",
+  "ig_account": "chauffeur",
+  "linkedin_id": "urn:li:share:7536703632688480257",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7536703632688480257/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-10T09:09+01:00",
+  "linkedin_comment_error_reported": true
 }
