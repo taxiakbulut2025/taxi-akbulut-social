@@ -8,5 +8,12 @@
   "motiv": "t07-familie-weit-weg",
   "story": true,
   "story_image": "stories/2026-12-10-t07-familie-weit-weg.jpg",
-  "alt_text": "Werbebild Taxi Akbulut: „Die Familie wohnt weit weg?“"
+  "alt_text": "Werbebild Taxi Akbulut: „Die Familie wohnt weit weg?“",
+  "instagram_id": "18082898003409039",
+  "story_id": "18227591041341402",
+  "facebook_id": "265217663586904_1803688554943233",
+  "linkedin_id": "urn:li:share:7537201150274760705",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7537201150274760705/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-11T18:05+01:00",
+  "linkedin_comment_error_reported": true
 }
