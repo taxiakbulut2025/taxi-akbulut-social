@@ -8,5 +8,12 @@
   "motiv": "e07-14-gaeste-chat",
   "story": true,
   "story_image": "stories/2026-12-11-e07-14-gaeste-chat.jpg",
-  "alt_text": "Schwarzes Werbebild mit Chatverlauf zu einer Feier bis Mitternacht mit 14 Gästen."
+  "alt_text": "Schwarzes Werbebild mit Chatverlauf zu einer Feier bis Mitternacht mit 14 Gästen.",
+  "ig_account": "chauffeur",
+  "instagram_id": "18135765244783870",
+  "story_id": "18140212807678685",
+  "linkedin_id": "urn:li:share:7537446279254081536",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7537446279254081536/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-12T10:20+01:00",
+  "linkedin_comment_error_reported": true
 }
