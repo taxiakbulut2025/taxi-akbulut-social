@@ -8,5 +8,9 @@
   "instagram": false,
   "facebook": false,
   "linkedin": true,
-  "motiv": "li-m29-fuer-kliniken"
+  "motiv": "li-m29-fuer-kliniken",
+  "linkedin_id": "urn:li:share:7538380855396761601",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7538380855396761601/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-15T00:14+01:00",
+  "linkedin_comment_error_reported": true
 }
