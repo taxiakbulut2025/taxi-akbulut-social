@@ -8,5 +8,8 @@
   "facebook": true,
   "motiv": "c08-wagen-anlass",
   "story": true,
-  "story_image": "stories/2026-12-13-c08-wagen-anlass.jpg"
+  "story_image": "stories/2026-12-13-c08-wagen-anlass.jpg",
+  "ig_account": "chauffeur",
+  "attempts": 1,
+  "last_error": "Graph API 17841462310591520/media: 500 {\"error\":{\"message\":\"An unknown error has occurred.\",\"type\":\"OAuthException\",\"code\":1,\"fbtrace_id\":\"AiGe5VExBCEbaH5vK9uJoOG\"}}"
 }
