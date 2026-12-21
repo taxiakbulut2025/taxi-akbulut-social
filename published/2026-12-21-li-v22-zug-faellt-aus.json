@@ -8,5 +8,10 @@
   "instagram": false,
   "facebook": false,
   "linkedin": true,
-  "motiv": "li-v22-zug-faellt-aus"
+  "motiv": "li-v22-zug-faellt-aus",
+  "ig_account": "chauffeur",
+  "linkedin_id": "urn:li:share:7540912831475507200",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7540912831475507200/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-21T23:55+01:00",
+  "linkedin_comment_error_reported": true
 }
