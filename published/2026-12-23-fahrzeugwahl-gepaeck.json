@@ -8,5 +8,12 @@
   "motiv": "fahrzeugwahl-gepaeck",
   "story": true,
   "story_image": "stories/2026-12-23-fahrzeugwahl-gepaeck.jpg",
-  "alt_text": "Werbebild Fahrzeugwahl: „Zwei Koffer oder sieben?“ Preistabelle E-Klasse Limousine 85 €, T-Modell 90 €, V-Klasse 95 €."
+  "alt_text": "Werbebild Fahrzeugwahl: „Zwei Koffer oder sieben?“ Preistabelle E-Klasse Limousine 85 €, T-Modell 90 €, V-Klasse 95 €.",
+  "instagram_id": "18010099644035933",
+  "story_id": "18143736376785095",
+  "facebook_id": "265217663586904_1818746230104132",
+  "linkedin_id": "urn:li:share:7541700927926304768",
+  "linkedin_comment_error": "LinkedIn socialActions/urn%3Ali%3Ashare%3A7541700927926304768/comments: 403 {\"status\":403,\"serviceErrorCode\":100,\"code\":\"ACCESS_DENIED\",\"message\":\"Not enough permissions to access: partnerApiSocialActions.CREATE.20260901\"}",
+  "published_at": "2026-12-24T04:06+01:00",
+  "linkedin_comment_error_reported": true
 }
