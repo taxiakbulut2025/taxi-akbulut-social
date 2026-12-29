@@ -47,6 +47,14 @@
   Danach die erzeugte `reels/<datum>-<slug>-vorschau.jpg` mit dem Read-Tool prüfen (Endbild) und wieder löschen.
 - Queue-Eintrag: `"type": "reel"`, `"video": "reels/<datum>-<slug>.mp4"` statt image/story_image.
 
+## Foto-Stil (seit 29.12.2026, Wunsch Yasin: hochwertigere Werbebilder)
+- Für neue Haupt- und Chauffeur-Motive bevorzugt verwenden: großes Fotomotiv, darüber wenig gesetzter Text. Vorlage: `vorlagen/foto_build.py` (Motive in `M`), erzeugt Feed-Bild und Story in einem Lauf.
+- Hintergrund: Higgsfield, Modell `nano_banana_3`, 9:16, 2k, ca. 0,75 Credits. Im Prompt: obere 48 % ruhig und leer, Motiv zwischen 52 und 80 % der Höhe, keine Schrift, keine Logos. Als JPEG 1080 × 1920 nach `vorlagen/foto/`.
+- Text nie von der KI ins Bild schreiben lassen, immer über die Vorlage setzen.
+- Schwarze V-Klasse immer mit den eigenen Fahrzeugfotos als Referenz. Sie hat 4 Sitze: nie zusammen mit 7 Personen oder 7 Koffern zeigen.
+- Prüfen: Kennzeichen (TÜ A 5959 oder leer, keine Fantasiezeichen), keine fremden Automarken im Innenraum, Hände, Anzahl der Koffer.
+- Im Beitragstext: „Szenen mit KI inszeniert, mit unserem eigenen Fahrzeug.“ (eigene V-Klasse als Referenz) oder „Bild mit KI inszeniert.“ (alle anderen).
+
 ## Bild (Stil festgelegt – siehe `vorlagen/`)
 - Format 1080 × 1350 px (4:5), Schrift Archivo 500/700/900.
 - Farben: Elfenbein #F4EFE3, Schwarz #121212, Gelb #F2C230; Grautöne #2B2924, #4A4740, #C9C3B6, #E6E0D2.
