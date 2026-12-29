@@ -16,7 +16,7 @@ R = {
     el=[(1.2, line(560, f'<span style="color:{G}">General Aviation Terminal Stuttgart</span>', 38)), (3.0, line(1306, 'Festpreis wie zum Flughafen Stuttgart.<br>Ohne Taxischild, auf Vorbestellung.'))], cta=5.0),
  '2027-01-16-ch-weite-strecke': dict(clips=[('a06df329', 0, 4.5, .17), ('a06df329', 12, 17, .19)], h='Weite Strecke?<br>Hinten einsteigen', seed=74, bpm=104,
     el=[(1.3, line(556, f'<span style="color:{G}">Mercedes V-Klasse mit Fahrer</span>')), (2.4, line(1302, 'Vier Sitze. Espresso an Bord.<br>Den Preis vereinbaren wir vorab.'))], cta=4.6),
- '2027-01-12-ch-yasin-akbulut': dict(voll=1, unten=1, clips=[('446cca5d', 0, 7, 0)], h='Yasin Akbulut', seed=85, bpm=92,
+ '2027-01-12-ch-yasin-akbulut': dict(voll=1, unten=1, langsam=1.1, clips=[('446cca5d', 0, 5.6, 0)], h='Yasin Akbulut', seed=85, bpm=92,
     # Schriftzug eines fremden Gebaeudes im Hintergrund weichzeichnen
     blur="split[a][b];[b]crop=560:290:520:225,gblur=sigma=40:steps=3,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*clip((X-14)/16,0,1)*clip(Y/45,0,1)*clip((290-Y)/45,0,1)'[w2];[a][w2]overlay=520:225",
     el=[(.9, line(1214, 'Seit 2006 in der Taxibranche.', 44)), (1.7, line(1282, f'<span style="color:{G}">Inhaber. Zweite Generation, Familienbetrieb seit 1986.</span>', 34))], cta=3.0),
@@ -49,9 +49,9 @@ def main():
                 pg.screenshot(path=f'{tmp}/{i}.png', omit_background=True)
             inp, fc, dur = [], [], 0
             for i, (f, s, e, x) in enumerate(r['clips']):
-                inp += ['-ss', str(s), '-t', str(e - s), '-i', glob.glob(f'{vids}/{f}*.mp4')[0]]; dur += e - s
+                inp += ['-ss', str(s), '-t', str(e - s), '-i', glob.glob(f'{vids}/{f}*.mp4')[0]]; dur += (e - s) * r.get('langsam', 1)
                 crop = ('scale=1080:1920:flags=lanczos,fps=30' + (',' + r['blur'] if r.get('blur') else '')) if r.get('voll') else f'crop=ih*1080/{H}:ih:iw*{x}:0,scale=1080:{H}:flags=lanczos,pad=1080:1920:0:{top}:0x07070C'
-                fc.append(f'[{i}:v]{crop},fps=30,setsar=1,format=yuv420p[c{i}]')
+                fc.append(f'[{i}:v]setpts={r.get("langsam", 1)}*PTS,{crop},fps=30,setsar=1,format=yuv420p[c{i}]')
             n = len(r['clips']); fc.append(''.join(f'[c{i}]' for i in range(n)) + f'concat=n={n}:v=1[v0]')
             for j, (t, _) in enumerate(lay):
                 inp += ['-loop', '1', '-framerate', '30', '-t', str(dur), '-i', f'{tmp}/{j}.png']
