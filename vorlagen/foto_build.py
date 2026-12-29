@@ -5,6 +5,7 @@ Voraussetzung: (cd generator && npm install), Python-Paket playwright.
 Hintergruende liegen als 9:16-JPEG in vorlagen/foto/. Text steht NIE im KI-Bild, sondern hier.
 """
 import base64, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D)
@@ -60,7 +61,63 @@ M = {
     h='Was wir|*für Sie fahren.*', s=120, sub='Blutproben, Laborproben und Medikamente, gekühlt transportiert.', klein='Medizinischer Kurierdienst. Konditionen auf Anfrage.'),
 }
 
+import motive_2027 as m27
+TH = {'d': 'dunkel', 'h': 'hell', 'g': 'gelb', 'c': 'chauffeur', 's': 'hell'}
+for w in m27.W:
+    k, slug, lay, th, lab, h, sub, klein = w[:8]
+    datei = f"2027-{k[:2]}-{k[2:4]}-{'ch-' if k.endswith('c') else ''}{slug}"
+    m = dict(bg='2027/' + k, thema=TH[th], label=lab, h=h, s=112, sub=sub, klein=klein)
+    if th == 's': m['unten'] = 'dunkel'; m['himmel'] = True
+    if lay == 'S' or k in m27.KARTE: m['karte'] = m27.KARTE.get(k, 540)
+    else: m['dy'] = m27.X.get(k, 440)
+    M[datei] = m
+
+def teile(m, ch, dark, hi):
+    zeilen = []
+    for l in m['h'].split('|'):
+        p = l.split('*'); zeilen.append(''.join(hi(x) if i % 2 else x for i, x in enumerate(p)))
+    return ''.join(f'<div style="white-space:nowrap;position:relative;z-index:{9 - i}">{l}</div>' for i, l in enumerate(zeilen))
+
+def logo_html(ch, dark):
+    if ch:
+        return (f'<div style="display:flex;align-items:center;gap:16px"><div style="width:50px;height:50px;border-radius:4px;background:linear-gradient(135deg,#D4AC2E,#A88520);position:relative">'
+                f'<span style="position:absolute;left:8px;top:4px;font-weight:900;font-size:36px;color:#0B0B0B;line-height:1">A</span><span style="position:absolute;left:33px;top:30px;width:8px;height:8px;border-radius:50%;background:#fff"></span></div>'
+                f'<div style="font-weight:900;font-size:36px">AKBULUT<span style="color:{G}">.</span></div></div>', 'Chauffeurservice')
+    b, t = (K, Y) if not dark else (Y, K)
+    return (f'<div style="display:flex;align-items:center;gap:16px"><div style="width:72px;height:44px;border-radius:6px;background:{b};color:{t};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;letter-spacing:1px">TAXI</div>'
+            f'<div style="font-weight:900;font-size:36px;letter-spacing:.5px">AKBULUT</div></div>', 'Tübingen, seit 1986')
+
+def karte(m, story):
+    """Layout Karte: Foto oben, Textfeld darunter."""
+    from PIL import Image
+    H = 1920 if story else 1350
+    ch = m['thema'] == 'chauffeur'; hell = m['thema'] == 'hell'
+    pf = os.path.join(D, 'foto', m['bg'] + '.jpg'); im = Image.open(pf).convert('L'); hoch = im.height
+    # Hoehe des Fotofelds: Feed ca. 900, Story 1080
+    fh = 1575 - 190 - m.get('_ps', 480) if story else 1350 - m.get('_ph', 450); ob = 190 if story else 0
+    y0 = min(max(m['karte'] - fh / 2, 0), hoch - fh)
+    if hoch < fh: y0 = 0
+    bg, ink = ('#000', '#fff') if ch else (E, K) if hell else (K, '#fff')
+    hi = (lambda t: f'<span style="color:{G}">{t}</span>') if ch else (lambda t: f'<span style="background:{Y};color:{K};padding:0 16px 7px;margin-left:-3px">{t}</span>') if hell else (lambda t: f'<span style="color:{Y}">{t}</span>')
+    logo, rechts = logo_html(ch, True)
+    akz = G if ch else ('#5a5038' if hell else Y)
+    fb, ft = (G, '#0B0B0B') if ch else (Y, K)
+    klein = f'<div style="font-weight:500;font-size:22px;line-height:1.3;margin-top:8px;opacity:.82">{m["klein"]}</div>' if m.get('klein') else ''
+    fuss = (f'<div style="display:flex;justify-content:space-between;align-items:center;background:{fb};color:{ft};font-weight:900;font-size:{36 if story else 34}px;'
+            + ('border-radius:16px;padding:24px 34px;margin-top:26px">' if story else 'margin:24px -80px 0;padding:25px 80px 27px">') + '<span>Online buchen</span><span>taxi-akbulut.de</span></div>')
+    fam = 'Roboto' if ch else 'Archivo'
+    return f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><style>{"".join(font(fam.lower(), x) for x in (500, 700, 900))}
+body{{margin:0;-webkit-font-smoothing:antialiased}}*{{box-sizing:border-box}}</style></head><body>
+<div id="r" style="position:relative;width:1080px;height:{H}px;overflow:hidden;background:{bg};font-family:'{fam}';color:{ink}">
+<div style="position:absolute;left:0;top:{ob}px;width:1080px;height:{fh}px;overflow:hidden"><img src="data:image/jpeg;base64,{b64(pf)}" style="position:absolute;left:0;top:{-y0}px;width:1080px">
+<div style="position:absolute;left:0;top:{40 if story else 48}px;padding:16px 30px 16px 80px;background:{'#000' if ch else K};color:#fff;border-radius:0 14px 14px 0">{logo}</div></div>
+<div id="u" style="position:absolute;left:0;right:0;top:{ob + fh}px;padding:26px 80px 0"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:26px;color:{akz}"><span>{m['label']}</span><span style="color:{ink};font-size:23px;font-weight:500">{rechts}</span></div>
+<div id="h" style="display:inline-block;margin-top:6px;font-weight:900;font-size:86px;line-height:1.1;letter-spacing:-.025em">{teile(m, ch, not hell, hi)}</div>
+<div style="font-weight:{500 if ch else 700};font-size:33px;line-height:1.28;margin-top:14px;text-wrap:balance">{m['sub']}</div>{klein}{fuss}</div>
+</div></body></html>'''
+
 def html(m, story):
+    if 'karte' in m: return karte(m, story)
     H = 1920 if story else 1350
     ch = m['thema'] == 'chauffeur'
     dark = m['thema'] in ('dunkel', 'chauffeur')
@@ -71,10 +128,12 @@ def html(m, story):
     pad = 80
     z = m.get('zoom', 1); w = 1080 * z; top = m['oben'][story] if 'oben' in m else -(m['dy'] - (228 if story else 0))
     maske = ('-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect' if z < 1 else '')
+    himmel = m.get('himmel')
     base = {'chauffeur': '#000', 'dunkel': '#05070b', 'gelb': Y, 'hell': E}[m['thema']]
     # Verlaeufe: nur so stark wie fuer die Lesbarkeit noetig
     oben = {'chauffeur': 'rgba(0,0,0,.82),rgba(0,0,0,.55) 55%,rgba(0,0,0,0)', 'dunkel': 'rgba(4,8,14,.78),rgba(4,8,14,.46) 58%,rgba(4,8,14,0)',
             'gelb': 'rgba(242,194,48,.55),rgba(242,194,48,0)', 'hell': 'rgba(247,242,231,.86),rgba(247,242,231,.62) 60%,rgba(247,242,231,0)'}[m['thema']]
+    if himmel: oben = 'rgba(255,255,255,.62),rgba(255,255,255,.4) 60%,rgba(255,255,255,0)'
     ugrad = {'dunkel': 'rgba(4,6,10,0),rgba(4,6,10,.80) 46%,rgba(4,6,10,.94)', 'hell': 'rgba(244,239,227,0),rgba(244,239,227,.92) 42%,#F4EFE3',
              'gelb': 'rgba(242,194,48,0),rgba(242,194,48,.55) 45%,rgba(242,194,48,.75)', 'hellkarte': 'rgba(244,239,227,0),rgba(244,239,227,.92) 42%,#F4EFE3'}[unten]
     if ch:
@@ -135,6 +194,14 @@ def main():
                 pg.set_content(html(M[slug], story)); pg.evaluate('document.fonts.ready')
                 # Überschrift bei Bedarf verkleinern, bis sie in den Satzspiegel passt
                 pg.evaluate("()=>{const h=document.getElementById('h');let s=parseFloat(getComputedStyle(h).fontSize);while(h.offsetWidth>924&&s>50){s-=1;h.style.fontSize=s+'px'}}")
+                if 'karte' in M[slug]:  # Fotofeld so hoch, dass das Textfeld genau passt
+                    ph = pg.evaluate("Math.ceil(document.getElementById('u').getBoundingClientRect().height)")
+                    f = pg.evaluate("document.getElementById('h').style.fontSize")
+                    M[slug]['_ps' if story else '_ph'] = ph; pg.set_content(html(M[slug], story)); pg.evaluate('document.fonts.ready')
+                    pg.evaluate("f=>{document.getElementById('h').style.fontSize=f}", f)
+                if 'karte' in M[slug]:
+                    ue = pg.evaluate("document.getElementById('u').getBoundingClientRect().bottom")
+                    if ue > (1577 if story else 1351): print('ACHTUNG Textfeld zu tief', slug, 'Story' if story else 'Feed', round(ue))
                 out = os.path.join(R, 'stories' if story else 'images', slug + '.jpg')
                 pg.screenshot(path=out, type='jpeg', quality=92); pg.close()
             print('ok', slug)
