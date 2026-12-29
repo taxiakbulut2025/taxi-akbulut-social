@@ -107,7 +107,7 @@ Geplante Posts (Themen-Tage: Mo Taxi Tübingen · Di Krankenfahrten · Mi Flugha
 2026-12-29 18:00 Di | krankenfahrten  | k06-privat-versichert
 2026-12-29 19:00 Di | reel (ch)       | ch-700-bewertungen (@xderchauffeurx)
 2026-12-30 18:00 Mi | flughafen       | f06-60-minuten [Foto-Stil]
-2027-01-02 11:00 Sa | reel            | ch-drei-staedte (@xderchauffeurx)
+2027-01-02 11:00 Sa | reel            | ch-drei-staedte (@xderchauffeurx) [eigenes Video V-Klasse]
 2027-01-03 18:00 So | chauffeurservice | c20-t-modell-gepaeck [Foto-Stil]
 2027-01-04 18:00 Mo | taxi-tuebingen  | gut-zu-wissen-tuebingen [Foto-Stil]
 2027-01-05 18:00 Di | krankenfahrten  | k07-ehrlich-was-wir-koennen [Foto-Stil]
@@ -116,7 +116,7 @@ Geplante Posts (Themen-Tage: Mo Taxi Tübingen · Di Krankenfahrten · Mi Flugha
 2027-01-07 18:00 Do | ferntaxi        | t08-erstes-ferntaxi-15 [Foto-Stil]
 2027-01-07 19:00 Do | chauffeurservice (ch) | c19-kein-schild (@xderchauffeurx) [Foto-Stil]
 2027-01-08 18:00 Fr | event-shuttle   | e02-hochzeit [Foto-Stil]
-2027-01-09 11:00 Sa | reel            | ch-vor-sechs-uhr (@xderchauffeurx)
+2027-01-09 11:00 Sa | reel            | ch-vor-sechs-uhr (@xderchauffeurx) [eigenes Video V-Klasse]
 2027-01-10 18:00 So | chauffeurservice | c22-landen-melden-einsteigen [Foto-Stil]
 2027-01-11 18:00 Mo | taxi-tuebingen  | puenktlichkeitsgarantie-tuebingen [Foto-Stil]
 2027-01-12 18:00 Di | krankenfahrten  | s3-krankenfahrt-bg [Foto-Stil]
@@ -125,10 +125,14 @@ Geplante Posts (Themen-Tage: Mo Taxi Tübingen · Di Krankenfahrten · Mi Flugha
 2027-01-14 18:00 Do | ferntaxi        | t10-erfahrung [Foto-Stil]
 2027-01-14 19:00 Do | chauffeurservice (ch) | c21-events-gemeinsam (@xderchauffeurx) [Foto-Stil]
 2027-01-15 18:00 Fr | medizinkurier   | m05-was-wir-fahren [Foto-Stil]
+2027-01-16 11:00 Sa | reel            | ch-weite-strecke (@xderchauffeurx) [eigenes Video V-Klasse]
+2027-01-17 18:00 So | chauffeurservice | c23-auftreten [Porträt Yasin]
 2027-01-19 18:00 Di | krankenfahrten  | serienfahrten
+2027-01-19 19:00 Di | reel (ch)       | ch-vom-jet-in-die-v-klasse (@xderchauffeurx) [eigenes Video V-Klasse]
 2027-01-20 18:00 Mi | flughafen       | festpreis-stau
 2027-01-21 18:00 Do | ferntaxi        | t11-heimfahrt-nach-klinik
 2027-01-22 18:00 Fr | event-shuttle   | e06-vier-angaben
+2027-01-23 11:00 Sa | reel            | ch-yasin-akbulut (@xderchauffeurx) [eigenes Video Yasin]
 2027-01-26 18:00 Di | krankenfahrten  | k08-online-buchen
 2027-01-27 18:00 Mi | flughafen       | f08-geschaeftsreise
 2027-01-29 18:00 Fr | medizinkurier   | m06-eilige-probe

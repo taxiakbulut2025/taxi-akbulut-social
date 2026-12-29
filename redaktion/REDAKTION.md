@@ -55,6 +55,10 @@
 - Prüfen: Kennzeichen (TÜ A 5959 oder leer, keine Fantasiezeichen), keine fremden Automarken im Innenraum, Hände, Anzahl der Koffer.
 - Im Beitragstext: „Szenen mit KI inszeniert, mit unserem eigenen Fahrzeug.“ (eigene V-Klasse als Referenz) oder „Bild mit KI inszeniert.“ (alle anderen).
 
+## Reels aus eigenen Videoclips (seit 29.12.2026)
+- Vorlage `vorlagen/video_reel.py`: Clips von Yasin, darüber Logo, Text und eigene Musik aus `generator/music.py`; Hinweis „Mit KI inszeniert“ steht im Bild und im Text.
+- Yasin hat Porträts und Videos von sich für den Chauffeurservice bereitgestellt. Fremde Marken und Gebäude-Schriftzüge im Hintergrund unkenntlich machen, fremde Kennzeichen nicht zeigen.
+
 ## Bild (Stil festgelegt – siehe `vorlagen/`)
 - Format 1080 × 1350 px (4:5), Schrift Archivo 500/700/900.
 - Farben: Elfenbein #F4EFE3, Schwarz #121212, Gelb #F2C230; Grautöne #2B2924, #4A4740, #C9C3B6, #E6E0D2.
