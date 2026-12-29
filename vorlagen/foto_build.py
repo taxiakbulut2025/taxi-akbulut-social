@@ -34,6 +34,10 @@ M = {
     t='Kurz melden, Ihr Fahrer fährt vor. Kostenlos.', f='Auf Wunsch mit Namensschild in der Ankunftshalle, gegen Aufpreis.', top=.9),
 }
 
+# Portraet von Yasin (Text unten). Foto liegt lokal, daher nur gerendert, wenn die Datei vorhanden ist.
+M['c23-auftreten'] = dict(b='c', unten=1, l='AUFTRETEN', h='Der Anzug sitzt.<br>Der Wagen steht bereit', s=78, dy=190, top=.5,
+    t='Yasin Akbulut, Inhaber, zweite Generation.', f='Exklusiver Chauffeurservice mit Mercedes E- und V-Klasse, auf Vorbestellung.')
+
 def html(m, foto, fonts):
     c, hell = m['b'] == 'c', m.get('hell')
     fam, ink = ('Roboto' if c else 'Archivo'), (K if hell else '#FFFFFF')
@@ -41,6 +45,7 @@ def html(m, foto, fonts):
     r, g = ('244,239,227' if hell else '5,6,10'), m.get('top', 0 if hell else .55)
     shade = f'linear-gradient(180deg,rgba({r},{g}) 0,rgba({r},{g}) 34%,rgba({r},0) 50%)' if g else 'none'
     kurz = m.get('tief'); low = ('linear-gradient(0deg,rgba(5,6,10,.9) 0,rgba(5,6,10,.7) 24%,rgba(5,6,10,0) 30%)' if kurz else 'linear-gradient(0deg,rgba(5,6,10,.88) 0,rgba(5,6,10,.8) 24%,rgba(5,6,10,0) 38%)') if (not hell or m.get('schatten')) else 'none'
+    if m.get('unten'): shade, low = 'none', 'linear-gradient(0deg,#050609 0,#050609 26%,rgba(5,6,9,.82) 40%,rgba(5,6,9,0) 58%)'
     fink = '#D9D6CE' if (not hell or m.get('schatten')) else '#3A372F'
     if c:
         head = (f'<div style="display:flex;align-items:center;gap:16px"><div style="width:54px;height:54px;border-radius:4px;background:linear-gradient(135deg,#D4AC2E,#A88520);position:relative"><span style="position:absolute;left:9px;top:4px;font-weight:900;font-size:39px;color:#0B0B0B;line-height:1">A</span><span style="position:absolute;left:36px;top:32px;width:9px;height:9px;border-radius:50%;background:#fff"></span></div>'
@@ -65,7 +70,7 @@ def html(m, foto, fonts):
 <div style="position:absolute;inset:0;background:{shade}"></div><div style="position:absolute;inset:0;background:{low}"></div>{br}
 <div id="kopf" style="position:absolute;left:{px}px;right:{px}px;top:{377 if c else 349}px">
 <div style="display:flex;justify-content:space-between;align-items:center">{head}</div>
-<div style="font-weight:700;font-size:23px;letter-spacing:{5 if c else 2.5}px;color:{acc};margin-top:{40 if c else 50}px">{m['l']}</div>
+<div style="font-weight:700;font-size:23px;letter-spacing:{5 if c else 2.5}px;color:{acc};margin-top:{620 if m.get('unten') else 40 if c else 50}px">{m['l']}</div>
 <h1 style="margin:14px 0 0;font-weight:900;font-size:{m['s']}px;line-height:1;letter-spacing:-3px">{m['h']}{dot}</h1>
 <div style="font-weight:500;font-size:33px;line-height:1.35;margin-top:20px;max-width:900px">{m['t']}</div></div>
 <div style="position:absolute;left:{px}px;right:{px}px;bottom:{375 if c else 345}px"><div style="font-weight:500;font-size:22px;color:{fink}">{m['f']}</div>{foot}</div></div>'''
@@ -76,6 +81,7 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         br = p.chromium.launch(executable_path=os.environ.get('CHROME') or None); pg = br.new_page(viewport={'width': 1080, 'height': 1920})
         for slug, m in M.items():
+            if not os.path.exists(f'{src}/{slug}.jpg'): print('kein Foto:', slug); continue
             pg.set_content(html(m, f'{src}/{slug}.jpg', fonts)); pg.evaluate('document.fonts.ready')
             fam = 'Roboto' if m['b'] == 'c' else 'Archivo'
             assert pg.evaluate(f"document.fonts.check('900 40px {fam}')"), 'Schrift fehlt'

@@ -12,10 +12,14 @@ R = {
     el=[(1.3, city(590, 1, 'Tübingen')), (1.9, city(664, 2, 'Reutlingen')), (2.5, city(738, 3, 'Stuttgart')), (3.6, line(1372, 'Mercedes mit Fahrer, auf Vorbestellung.'))], cta=4.4),
  '2027-01-09-ch-vor-sechs-uhr': dict(clips=[('46649c1b', 0, 5, .06), ('c23189e5', 10, 15.5, .16)], h='Früher Flug<br>ab Stuttgart', seed=52, bpm=96,
     el=[(1.3, line(556, f'<span style="color:{G}">Ab Tübingen zum Flughafen Stuttgart:</span>', 36)), (2.0, row(1262, 'Vor 6 Uhr', 'ca. 20 Min.')), (3.0, row(1352, 'Werktags ab 6 Uhr', 'ca. 30 Min.'))], cta=5.0),
- '2027-01-12-ch-vom-jet-in-die-v-klasse': dict(hoch=608, clips=[('3b0368ee', 0, 2.7, 0), ('3b0368ee', 5.5, 7.0, 0), ('3b0368ee', 8.8, 10.4, 0), ('3b0368ee', 12.6, 15.1, 0), ('3b0368ee', 15.4, 17.6, 0)], h='Vom Jet in<br>die V-Klasse', seed=63, bpm=108,
+ '2027-01-19-ch-vom-jet-in-die-v-klasse': dict(hoch=608, clips=[('3b0368ee', 0, 2.7, 0), ('3b0368ee', 5.5, 7.0, 0), ('3b0368ee', 8.8, 10.4, 0), ('3b0368ee', 12.6, 15.1, 0), ('3b0368ee', 15.4, 17.6, 0)], h='Vom Jet in<br>die V-Klasse', seed=63, bpm=108,
     el=[(1.2, line(560, f'<span style="color:{G}">General Aviation Terminal Stuttgart</span>', 38)), (3.0, line(1306, 'Festpreis wie zum Flughafen Stuttgart.<br>Ohne Taxischild, auf Vorbestellung.'))], cta=5.0),
  '2027-01-16-ch-weite-strecke': dict(clips=[('a06df329', 0, 4.5, .17), ('a06df329', 12, 17, .19)], h='Weite Strecke?<br>Hinten einsteigen', seed=74, bpm=104,
     el=[(1.3, line(556, f'<span style="color:{G}">Mercedes V-Klasse mit Fahrer</span>')), (2.4, line(1302, 'Vier Sitze. Espresso an Bord.<br>Den Preis vereinbaren wir vorab.'))], cta=4.6),
+ '2027-01-12-ch-yasin-akbulut': dict(voll=1, unten=1, clips=[('446cca5d', 0, 7, 0)], h='Yasin Akbulut', seed=85, bpm=92,
+    # Schriftzug eines fremden Gebaeudes im Hintergrund weichzeichnen
+    blur='split[a][b];[b]crop=560:230:520:225,gblur=sigma=26[w];color=black:s=560x230:r=30,format=gray,drawbox=x=45:y=35:w=515:h=160:color=white:t=fill,gblur=sigma=16[mk];[w][mk]alphamerge[w2];[a][w2]overlay=520:225:shortest=1',
+    el=[(.9, line(1214, 'Seit 2006 in der Taxibranche.', 44)), (1.7, line(1282, f'<span style="color:{G}">Inhaber, zweite Generation im Familienbetrieb seit 1986.</span>', 36))], cta=3.0),
 }
 def main():
     vids, fonts, want = sys.argv[1], sys.argv[2], sys.argv[3:]
@@ -33,7 +37,9 @@ def main():
                 grund = f'linear-gradient(180deg,#07070C 0,#07070C {a:.2f}%,rgba(7,7,12,0) {a+7:.2f}%,rgba(7,7,12,0) {b-13:.2f}%,#07070C {b:.2f}%,#07070C 100%)'
             kopf = (f'<div style="position:absolute;left:92px;right:92px;top:232px;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:16px"><div style="width:58px;height:58px;border-radius:5px;background:linear-gradient(135deg,#D4AC2E,#A88520);position:relative"><span style="position:absolute;left:10px;top:4px;font-weight:900;font-size:42px;color:#0B0B0B;line-height:1">A</span><span style="position:absolute;left:39px;top:35px;width:10px;height:10px;border-radius:50%;background:#fff"></span></div><b style="font-weight:900;font-size:40px">AKBULUT<span style="color:{G}">.</span></b></div><span style="font-weight:500;font-size:20px;letter-spacing:6px;color:{G}">CHAUFFEURSERVICE</span></div>'
                     f'<div style="{k}left:44px;top:176px;border-width:4px 0 0 4px"></div><div style="{k}right:44px;bottom:290px;border-width:0 4px 4px 0"></div>')
-            h = f'<h1 style="position:absolute;left:92px;top:326px;margin:0;font-weight:900;font-size:108px;line-height:1;letter-spacing:-3px;white-space:nowrap">{r["h"]}{"" if r["h"].endswith("?") else f"<span style=color:{G}>.</span>"}</h1>'
+            if r.get('unten'): grund = 'linear-gradient(180deg,rgba(5,5,10,.6) 0,rgba(5,5,10,.45) 14%,rgba(5,5,10,0) 20%),linear-gradient(0deg,rgba(5,5,10,.97) 0,rgba(5,5,10,.9) 32%,rgba(5,5,10,0) 52%)'
+            kopf_oben = 1084 if r.get('unten') else 326
+            h = f'<h1 style="position:absolute;left:92px;top:{kopf_oben}px;margin:0;font-weight:900;font-size:108px;line-height:1;letter-spacing:-3px;white-space:nowrap">{r["h"]}{"" if r["h"].endswith("?") else f"<span style=color:{G}>.</span>"}</h1>'
             cta = f'<div style="position:absolute;left:92px;right:92px;top:1462px;height:94px;border-radius:14px;background:{G};color:#0B0B0B;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-size:37px"><b style="font-weight:900">Online buchen</b><b style="font-weight:700">taxi-akbulut.de</b></div>'
             lay = [(0, f'<div style="position:absolute;inset:0;background:{grund}"></div>{kopf}'), (.15, h)] + r['el'] + [(r['cta'], cta)]
             for i, (_, x) in enumerate(lay):
@@ -43,7 +49,7 @@ def main():
             inp, fc, dur = [], [], 0
             for i, (f, s, e, x) in enumerate(r['clips']):
                 inp += ['-ss', str(s), '-t', str(e - s), '-i', glob.glob(f'{vids}/{f}*.mp4')[0]]; dur += e - s
-                crop = 'scale=1080:1920:flags=lanczos' if r.get('voll') else f'crop=ih*1080/{H}:ih:iw*{x}:0,scale=1080:{H}:flags=lanczos,pad=1080:1920:0:{top}:0x07070C'
+                crop = ('scale=1080:1920:flags=lanczos,fps=30' + (',' + r['blur'] if r.get('blur') else '')) if r.get('voll') else f'crop=ih*1080/{H}:ih:iw*{x}:0,scale=1080:{H}:flags=lanczos,pad=1080:1920:0:{top}:0x07070C'
                 fc.append(f'[{i}:v]{crop},fps=30,setsar=1,format=yuv420p[c{i}]')
             n = len(r['clips']); fc.append(''.join(f'[c{i}]' for i in range(n)) + f'concat=n={n}:v=1[v0]')
             for j, (t, _) in enumerate(lay):
