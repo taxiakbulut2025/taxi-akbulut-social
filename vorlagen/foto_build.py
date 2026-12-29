@@ -72,7 +72,7 @@ if __name__ == '__main__':
     src, out, fonts = sys.argv[1:4]
     for d in ('images', 'stories'): os.makedirs(f'{out}/{d}', exist_ok=True)
     with sync_playwright() as p:
-        br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1080, 'height': 1920})
+        br = p.chromium.launch(executable_path=os.environ.get('CHROME') or None); pg = br.new_page(viewport={'width': 1080, 'height': 1920})
         for slug, m in M.items():
             pg.set_content(html(m, f'{src}/{slug}.jpg', fonts)); pg.evaluate('document.fonts.ready')
             fam = 'Roboto' if m['b'] == 'c' else 'Archivo'
