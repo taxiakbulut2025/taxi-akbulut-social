@@ -18,7 +18,7 @@ R = {
     el=[(1.3, line(556, f'<span style="color:{G}">Mercedes V-Klasse mit Fahrer</span>')), (2.4, line(1302, 'Vier Sitze. Espresso an Bord.<br>Den Preis vereinbaren wir vorab.'))], cta=4.6),
  '2027-01-12-ch-yasin-akbulut': dict(voll=1, unten=1, clips=[('446cca5d', 0, 7, 0)], h='Yasin Akbulut', seed=85, bpm=92,
     # Schriftzug eines fremden Gebaeudes im Hintergrund weichzeichnen
-    blur='split[a][b];[b]crop=560:290:520:225,gblur=sigma=40:steps=3,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*clip((X-14)/16,0,1)*clip(Y/45,0,1)*clip((290-Y)/45,0,1)'[w2];[a][w2]overlay=520:225',
+    blur="split[a][b];[b]crop=560:290:520:225,gblur=sigma=40:steps=3,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*clip((X-14)/16,0,1)*clip(Y/45,0,1)*clip((290-Y)/45,0,1)'[w2];[a][w2]overlay=520:225",
     el=[(.9, line(1214, 'Seit 2006 in der Taxibranche.', 44)), (1.7, line(1282, f'<span style="color:{G}">Inhaber. Zweite Generation, Familienbetrieb seit 1986.</span>', 34))], cta=3.0),
 }
 def main():
