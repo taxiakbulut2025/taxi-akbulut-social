@@ -3,6 +3,7 @@ Ein Layout fuer beide Formate: Story 1080x1920, Feed 1080x1350 = Ausschnitt ab y
 Aufruf: python3 foto_build.py <foto-ordner> <ausgabe-ordner> <fontsource-ordner>
 Braucht Playwright. Fotos heissen <slug>.jpg im Format 9:16; Motiv zwischen 45 und 77 % der Hoehe."""
 import base64, os, sys
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 Y, K, E, GOLD = '#F2C230', '#121212', '#F4EFE3', '#C9A227'
@@ -20,15 +21,15 @@ M = {
     t=f'<b style="color:{GOLD}">4</b> Personen &nbsp;·&nbsp; <b style="color:{GOLD}">4</b> Koffer &nbsp;·&nbsp; <b style="color:{GOLD}">2</b> Handgepäck', f='Für bis zu 7 Fahrgäste: Mercedes V-Klasse.', dy=-70, tief=1),
  'gut-zu-wissen-tuebingen': dict(b='t', hell=1, l='GUT ZU WISSEN · TAXI TÜBINGEN', h='Karte? Ja.<br>Kindersitz? Ja.', s=116,
     t='Mit Karte zahlen Sie auch auf der Kurzstrecke. Den Kindersitz bringen wir auf Wunsch mit, gegen Aufpreis.', f='Ohne Taxischild? Als Mietwagen auf Vorbestellung, Preis vorab vereinbart.', bar=K),
- 'k07-ehrlich-was-wir-koennen': dict(b='t', hell=1, l='KRANKENFAHRTEN · KLARTEXT', h='Was wir können.<br>Und was nicht.', s=100, t=K07, f='Für Liegendtransporte ist ein Krankentransportwagen zuständig.'),
+ 'k07-ehrlich-was-wir-koennen': dict(b='t', hell=1, l='KRANKENFAHRTEN · KLARTEXT', h='Was wir können.<br>Und was nicht.', s=100, t=K07, f='Für Liegendtransporte: Krankentransportwagen.'),
  'privatjet-gat': dict(b='t', l='GENERAL AVIATION TERMINAL · STUTTGART', h=f'Privatjet?<br><span style="color:{Y}">Wir fahren bis<br>vors GAT.</span>', s=104,
-    t='Gleicher Festpreis wie zum Terminal am Flughafen Stuttgart.', f='Als Mietwagen ohne Taxischild, auf Vorbestellung. Endpreise inkl. MwSt.'),
+    t='Gleicher Festpreis wie zum Terminal am Flughafen Stuttgart.', f='Als Mietwagen ohne Taxischild, auf Vorbestellung. Endpreise inkl. MwSt.', dy=34),
  't08-erstes-ferntaxi-15': dict(b='t', l='FERNTAXI · NEUKUNDEN', h=f'Ihr erstes Ferntaxi:<br><span style="color:{Y};font-size:290px;letter-spacing:-14px;line-height:.95">−15 %</span>', s=80,
     t='Einmal registrieren, online buchen. Der Nachlass steht automatisch in Ihrem Kundenkonto.', f='Gilt für die erste online gebuchte Fahrt nach Registrierung, nicht im Tarifgebiet Tübingen.'),
  'c19-kein-schild': dict(b='c', l='AUF VORBESTELLUNG', h='Kein Schild<br>auf dem Dach', s=120, dy=50,
     t='Mietwagen mit Fahrer. Den Preis vereinbaren wir vorab.', f='Auch für Fahrten innerhalb Tübingens. Mercedes E- und V-Klasse.'),
  'e02-hochzeit': dict(b='t', hell=1, l='HOCHZEITS-SHUTTLE', h='Sie sagen Ja.<br>Wir fahren.', s=132,
-    t='Vom Hotel zur Trauung, weiter zur Feier und am Ende zurück.', f='Event-Shuttle auf Vorbestellung. Preis wird vorab vereinbart.', schatten=1),
+    t='Vom Hotel zur Trauung, weiter zur Feier und am Ende zurück.', f='Event-Shuttle auf Vorbestellung. Preis wird vorab vereinbart.', schatten=1, dy=72),
  'c22-landen-melden-einsteigen': dict(b='c', l='ABHOLUNG FLUGHAFEN STUTTGART', h='Landen. Melden.<br>Einsteigen', s=112,
     t='Kurz melden, Ihr Fahrer fährt vor. Kostenlos.', f='Auf Wunsch mit Namensschild in der Ankunftshalle, gegen Aufpreis.', top=.9),
 }
@@ -56,10 +57,11 @@ def html(m, foto, fonts):
         br = ''
     dot = f'<span style="color:{GOLD}">.</span>' if c else ''
     face = ''.join(f"@font-face{{font-family:{fam};font-weight:{w};src:url(data:font/woff2;base64,{base64.b64encode(open(f'{fonts}/{fam.lower()}/files/{fam.lower()}-latin-{w}-normal.woff2','rb').read()).decode()})}}" for w in (500, 700, 900))
+    rand = '#%02x%02x%02x' % Image.open(foto).convert('RGB').resize((1, 200)).getpixel((0, 0 if m.get('dy', 0) > 0 else 199))
     img = base64.b64encode(open(foto, 'rb').read()).decode()
     px = 92 if c else 72
     return f'''<!doctype html><meta charset="utf-8"><style>{face}*{{box-sizing:border-box}}body{{margin:0}}</style>
-<div style="position:relative;width:1080px;height:1920px;overflow:hidden;font-family:{fam};color:{ink};background:url(data:image/jpeg;base64,{img}) 0 {m.get('dy',0)}px/1080px 1920px no-repeat #050609">
+<div style="position:relative;width:1080px;height:1920px;overflow:hidden;font-family:{fam};color:{ink};background:url(data:image/jpeg;base64,{img}) 0 {m.get('dy',0)}px/1080px 1920px no-repeat {rand}">
 <div style="position:absolute;inset:0;background:{shade}"></div><div style="position:absolute;inset:0;background:{low}"></div>{br}
 <div id="kopf" style="position:absolute;left:{px}px;right:{px}px;top:{377 if c else 349}px">
 <div style="display:flex;justify-content:space-between;align-items:center">{head}</div>

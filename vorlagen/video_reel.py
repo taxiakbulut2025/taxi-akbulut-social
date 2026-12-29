@@ -12,10 +12,10 @@ R = {
     el=[(1.3, city(590, 1, 'Tübingen')), (1.9, city(664, 2, 'Reutlingen')), (2.5, city(738, 3, 'Stuttgart')), (3.6, line(1372, 'Mercedes mit Fahrer, auf Vorbestellung.'))], cta=4.4),
  '2027-01-09-ch-vor-sechs-uhr': dict(clips=[('46649c1b', 0, 5, .06), ('c23189e5', 10, 15.5, .16)], h='Früher Flug<br>ab Stuttgart', seed=52, bpm=96,
     el=[(1.3, line(556, f'<span style="color:{G}">Ab Tübingen zum Flughafen Stuttgart:</span>', 36)), (2.0, row(1262, 'Vor 6 Uhr', 'ca. 20 Min.')), (3.0, row(1352, 'Werktags ab 6 Uhr', 'ca. 30 Min.'))], cta=5.0),
- '2027-01-12-ch-vom-jet-in-die-v-klasse': dict(hoch=608, clips=[('3b0368ee', 0, 2.85, 0), ('3b0368ee', 5.8, 6.85, 0), ('3b0368ee', 8.6, 10.2, 0), ('3b0368ee', 12.6, 15.2, 0), ('3b0368ee', 15.6, 17.8, 0)], h='Vom Jet in<br>die V-Klasse', seed=63, bpm=108,
+ '2027-01-12-ch-vom-jet-in-die-v-klasse': dict(hoch=608, clips=[('3b0368ee', 0, 2.7, 0), ('3b0368ee', 5.5, 7.0, 0), ('3b0368ee', 8.8, 10.4, 0), ('3b0368ee', 12.6, 15.1, 0), ('3b0368ee', 15.4, 17.6, 0)], h='Vom Jet in<br>die V-Klasse', seed=63, bpm=108,
     el=[(1.2, line(560, f'<span style="color:{G}">General Aviation Terminal Stuttgart</span>', 38)), (3.0, line(1306, 'Festpreis wie zum Flughafen Stuttgart.<br>Ohne Taxischild, auf Vorbestellung.'))], cta=5.0),
  '2027-01-16-ch-weite-strecke': dict(clips=[('a06df329', 0, 4.5, .17), ('a06df329', 12, 17, .19)], h='Weite Strecke?<br>Hinten einsteigen', seed=74, bpm=104,
-    el=[(1.3, line(556, f'<span style="color:{G}">Mercedes V-Klasse mit Fahrer</span>')), (2.4, line(1302, 'Vier Einzelsitze. Espresso an Bord.<br>Den Preis vereinbaren wir vorab.'))], cta=4.6),
+    el=[(1.3, line(556, f'<span style="color:{G}">Mercedes V-Klasse mit Fahrer</span>')), (2.4, line(1302, 'Vier Sitze. Espresso an Bord.<br>Den Preis vereinbaren wir vorab.'))], cta=4.6),
 }
 def main():
     vids, fonts, want = sys.argv[1], sys.argv[2], sys.argv[3:]
