@@ -17,7 +17,7 @@ K07 = ('<div style="display:grid;grid-template-columns:1.12fr 1fr;gap:15px 24px;
 # slug: Stil (taxi/chauffeur), dunkler Text?, Label, Ueberschrift, h1-Groesse, Unterzeile, Kleingedrucktes, Verlauf oben
 M = {
  'c20-t-modell-gepaeck': dict(b='c', l='MERCEDES E-KLASSE T-MODELL', h='Mehr Gepäck.<br>Gleiche Klasse', s=106,
-    t=f'<b style="color:{GOLD}">4</b> Personen &nbsp;·&nbsp; <b style="color:{GOLD}">4</b> Koffer &nbsp;·&nbsp; <b style="color:{GOLD}">2</b> Handgepäck', f='Für bis zu 7 Fahrgäste: Mercedes V-Klasse.'),
+    t=f'<b style="color:{GOLD}">4</b> Personen &nbsp;·&nbsp; <b style="color:{GOLD}">4</b> Koffer &nbsp;·&nbsp; <b style="color:{GOLD}">2</b> Handgepäck', f='Für bis zu 7 Fahrgäste: Mercedes V-Klasse.', dy=-70, tief=1),
  'gut-zu-wissen-tuebingen': dict(b='t', hell=1, l='GUT ZU WISSEN · TAXI TÜBINGEN', h='Karte? Ja.<br>Kindersitz? Ja.', s=116,
     t='Mit Karte zahlen Sie auch auf der Kurzstrecke. Den Kindersitz bringen wir auf Wunsch mit, gegen Aufpreis.', f='Ohne Taxischild? Als Mietwagen auf Vorbestellung, Preis vorab vereinbart.', bar=K),
  'k07-ehrlich-was-wir-koennen': dict(b='t', hell=1, l='KRANKENFAHRTEN · KLARTEXT', h='Was wir können.<br>Und was nicht.', s=100, t=K07, f='Für Liegendtransporte ist ein Krankentransportwagen zuständig.'),
@@ -25,12 +25,12 @@ M = {
     t='Gleicher Festpreis wie zum Terminal am Flughafen Stuttgart.', f='Als Mietwagen ohne Taxischild, auf Vorbestellung. Endpreise inkl. MwSt.'),
  't08-erstes-ferntaxi-15': dict(b='t', l='FERNTAXI · NEUKUNDEN', h=f'Ihr erstes Ferntaxi:<br><span style="color:{Y};font-size:290px;letter-spacing:-14px;line-height:.95">−15 %</span>', s=80,
     t='Einmal registrieren, online buchen. Der Nachlass steht automatisch in Ihrem Kundenkonto.', f='Gilt für die erste online gebuchte Fahrt nach Registrierung, nicht im Tarifgebiet Tübingen.'),
- 'c19-kein-schild': dict(b='c', l='AUF VORBESTELLUNG', h='Kein Schild<br>auf dem Dach', s=124,
+ 'c19-kein-schild': dict(b='c', l='AUF VORBESTELLUNG', h='Kein Schild<br>auf dem Dach', s=120, dy=50,
     t='Mietwagen mit Fahrer. Den Preis vereinbaren wir vorab.', f='Auch für Fahrten innerhalb Tübingens. Mercedes E- und V-Klasse.'),
  'e02-hochzeit': dict(b='t', hell=1, l='HOCHZEITS-SHUTTLE', h='Sie sagen Ja.<br>Wir fahren.', s=132,
     t='Vom Hotel zur Trauung, weiter zur Feier und am Ende zurück.', f='Event-Shuttle auf Vorbestellung. Preis wird vorab vereinbart.', schatten=1),
  'c22-landen-melden-einsteigen': dict(b='c', l='ABHOLUNG FLUGHAFEN STUTTGART', h='Landen. Melden.<br>Einsteigen', s=112,
-    t='Kurz anrufen oder per WhatsApp melden. Ihr Fahrer fährt vor, kostenlos.', f='Auf Wunsch mit Namensschild in der Ankunftshalle, gegen Aufpreis.', top=.93),
+    t='Kurz melden, Ihr Fahrer fährt vor. Kostenlos.', f='Auf Wunsch mit Namensschild in der Ankunftshalle, gegen Aufpreis.', top=.9),
 }
 
 def html(m, foto, fonts):
@@ -39,7 +39,7 @@ def html(m, foto, fonts):
     acc = GOLD if c else ('#3A372F' if hell else Y)
     r, g = ('244,239,227' if hell else '5,6,10'), m.get('top', 0 if hell else .55)
     shade = f'linear-gradient(180deg,rgba({r},{g}) 0,rgba({r},{g}) 34%,rgba({r},0) 50%)' if g else 'none'
-    low = 'linear-gradient(0deg,rgba(5,6,10,.88) 0,rgba(5,6,10,.8) 24%,rgba(5,6,10,0) 38%)' if (not hell or m.get('schatten')) else 'none'
+    kurz = m.get('tief'); low = ('linear-gradient(0deg,rgba(5,6,10,.9) 0,rgba(5,6,10,.7) 24%,rgba(5,6,10,0) 30%)' if kurz else 'linear-gradient(0deg,rgba(5,6,10,.88) 0,rgba(5,6,10,.8) 24%,rgba(5,6,10,0) 38%)') if (not hell or m.get('schatten')) else 'none'
     fink = '#D9D6CE' if (not hell or m.get('schatten')) else '#3A372F'
     if c:
         head = (f'<div style="display:flex;align-items:center;gap:16px"><div style="width:54px;height:54px;border-radius:4px;background:linear-gradient(135deg,#D4AC2E,#A88520);position:relative"><span style="position:absolute;left:9px;top:4px;font-weight:900;font-size:39px;color:#0B0B0B;line-height:1">A</span><span style="position:absolute;left:36px;top:32px;width:9px;height:9px;border-radius:50%;background:#fff"></span></div>'
@@ -59,7 +59,7 @@ def html(m, foto, fonts):
     img = base64.b64encode(open(foto, 'rb').read()).decode()
     px = 92 if c else 72
     return f'''<!doctype html><meta charset="utf-8"><style>{face}*{{box-sizing:border-box}}body{{margin:0}}</style>
-<div style="position:relative;width:1080px;height:1920px;overflow:hidden;font-family:{fam};color:{ink};background:url(data:image/jpeg;base64,{img}) center/cover">
+<div style="position:relative;width:1080px;height:1920px;overflow:hidden;font-family:{fam};color:{ink};background:url(data:image/jpeg;base64,{img}) 0 {m.get('dy',0)}px/1080px 1920px no-repeat #050609">
 <div style="position:absolute;inset:0;background:{shade}"></div><div style="position:absolute;inset:0;background:{low}"></div>{br}
 <div id="kopf" style="position:absolute;left:{px}px;right:{px}px;top:{377 if c else 349}px">
 <div style="display:flex;justify-content:space-between;align-items:center">{head}</div>
