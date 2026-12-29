@@ -2,7 +2,7 @@
 Ein Layout fuer beide Formate: Story 1080x1920, Feed 1080x1350 = Ausschnitt ab y=285.
 Aufruf: python3 foto_build.py <foto-ordner> <ausgabe-ordner> <fontsource-ordner>
 Braucht Playwright. Fotos heissen <slug>.jpg im Format 9:16; Motiv zwischen 45 und 77 % der Hoehe."""
-import base64, os, sys
+import base64, io, os, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
@@ -62,13 +62,17 @@ def html(m, foto, fonts):
         br = ''
     dot = f'<span style="color:{GOLD}">.</span>' if c else ''
     face = ''.join(f"@font-face{{font-family:{fam};font-weight:{w};src:url(data:font/woff2;base64,{base64.b64encode(open(f'{fonts}/{fam.lower()}/files/{fam.lower()}-latin-{w}-normal.woff2','rb').read()).decode()})}}" for w in (500, 700, 900))
-    rand = '#%02x%02x%02x' % Image.open(foto).convert('RGB').resize((1, 200)).getpixel((0, 0 if m.get('dy', 0) > 0 else 199))
-    img = base64.b64encode(open(foto, 'rb').read()).decode()
+    im, dy = Image.open(foto).convert('RGB').resize((1080, 1920), Image.LANCZOS), m.get('dy', 0)
+    if dy:  # Motiv verschieben, freien Rand mit der Randzeile des Fotos fuellen
+        neu = Image.new('RGB', im.size); neu.paste(im, (0, dy)); h = abs(dy)
+        neu.paste(im.crop((0, 0, 1080, 3) if dy > 0 else (0, 1917, 1080, 1920)).resize((1080, h)), (0, 0 if dy > 0 else 1920 - h)); im = neu
+    buf = io.BytesIO(); im.save(buf, 'JPEG', quality=95)
+    img = base64.b64encode(buf.getvalue()).decode()
     px = 92 if c else 72
     return f'''<!doctype html><meta charset="utf-8"><style>{face}*{{box-sizing:border-box}}body{{margin:0}}</style>
-<div style="position:relative;width:1080px;height:1920px;overflow:hidden;font-family:{fam};color:{ink};background:url(data:image/jpeg;base64,{img}) 0 {m.get('dy',0)}px/1080px 1920px no-repeat {rand}">
+<div style="position:relative;width:1080px;height:1920px;overflow:hidden;font-family:{fam};color:{ink};background:url(data:image/jpeg;base64,{img}) 0 0/1080px 1920px no-repeat">
 <div style="position:absolute;inset:0;background:{shade}"></div><div style="position:absolute;inset:0;background:{low}"></div>{br}
-<div style="position:absolute;right:16px;top:930px;writing-mode:vertical-rl;font-weight:500;font-size:18px;letter-spacing:1px;opacity:.75">Mit KI inszeniert</div>
+<div style="position:absolute;right:16px;top:930px;writing-mode:vertical-rl;font-weight:500;font-size:18px;letter-spacing:1px;{'color:#fff;' if m.get('schatten') else ''}{'' if hell and not m.get('schatten') else 'text-shadow:0 0 5px #000,0 0 3px #000;'}">Mit KI inszeniert</div>
 <div id="kopf" style="position:absolute;left:{px}px;right:{px}px;top:{377 if c else 349}px">
 <div style="display:flex;justify-content:space-between;align-items:center">{head}</div>
 <div style="font-weight:700;font-size:23px;letter-spacing:{5 if c else 2.5}px;color:{acc};margin-top:{620 if m.get('unten') else 40 if c else 50}px">{m['l']}</div>
