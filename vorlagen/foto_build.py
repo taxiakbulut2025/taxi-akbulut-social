@@ -45,7 +45,7 @@ def html(m, foto, fonts):
     r, g = ('244,239,227' if hell else '5,6,10'), m.get('top', 0 if hell else .55)
     shade = f'linear-gradient(180deg,rgba({r},{g}) 0,rgba({r},{g}) 34%,rgba({r},0) 50%)' if g else 'none'
     kurz = m.get('tief'); low = ('linear-gradient(0deg,rgba(5,6,10,.9) 0,rgba(5,6,10,.7) 24%,rgba(5,6,10,0) 30%)' if kurz else 'linear-gradient(0deg,rgba(5,6,10,.88) 0,rgba(5,6,10,.8) 24%,rgba(5,6,10,0) 38%)') if (not hell or m.get('schatten')) else 'none'
-    if m.get('unten'): shade, low = 'none', 'linear-gradient(0deg,#050609 0,#050609 26%,rgba(5,6,9,.82) 40%,rgba(5,6,9,0) 58%)'
+    if m.get('unten'): shade, low = 'linear-gradient(180deg,#050609 0,#050609 268px,rgba(5,6,9,.35) 330px,rgba(5,6,9,.35) 440px,rgba(5,6,9,0) 560px)', 'linear-gradient(0deg,#050609 0,#050609 26%,rgba(5,6,9,.82) 40%,rgba(5,6,9,0) 58%)'
     fink = '#D9D6CE' if (not hell or m.get('schatten')) else '#3A372F'
     if c:
         head = (f'<div style="display:flex;align-items:center;gap:16px"><div style="width:54px;height:54px;border-radius:4px;background:linear-gradient(135deg,#D4AC2E,#A88520);position:relative"><span style="position:absolute;left:9px;top:4px;font-weight:900;font-size:39px;color:#0B0B0B;line-height:1">A</span><span style="position:absolute;left:36px;top:32px;width:9px;height:9px;border-radius:50%;background:#fff"></span></div>'
@@ -68,6 +68,7 @@ def html(m, foto, fonts):
     return f'''<!doctype html><meta charset="utf-8"><style>{face}*{{box-sizing:border-box}}body{{margin:0}}</style>
 <div style="position:relative;width:1080px;height:1920px;overflow:hidden;font-family:{fam};color:{ink};background:url(data:image/jpeg;base64,{img}) 0 {m.get('dy',0)}px/1080px 1920px no-repeat {rand}">
 <div style="position:absolute;inset:0;background:{shade}"></div><div style="position:absolute;inset:0;background:{low}"></div>{br}
+<div style="position:absolute;right:16px;top:930px;writing-mode:vertical-rl;font-weight:500;font-size:18px;letter-spacing:1px;opacity:.75">Mit KI inszeniert</div>
 <div id="kopf" style="position:absolute;left:{px}px;right:{px}px;top:{377 if c else 349}px">
 <div style="display:flex;justify-content:space-between;align-items:center">{head}</div>
 <div style="font-weight:700;font-size:23px;letter-spacing:{5 if c else 2.5}px;color:{acc};margin-top:{620 if m.get('unten') else 40 if c else 50}px">{m['l']}</div>

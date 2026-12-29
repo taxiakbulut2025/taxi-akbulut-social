@@ -18,8 +18,8 @@ R = {
     el=[(1.3, line(556, f'<span style="color:{G}">Mercedes V-Klasse mit Fahrer</span>')), (2.4, line(1302, 'Vier Sitze. Espresso an Bord.<br>Den Preis vereinbaren wir vorab.'))], cta=4.6),
  '2027-01-12-ch-yasin-akbulut': dict(voll=1, unten=1, clips=[('446cca5d', 0, 7, 0)], h='Yasin Akbulut', seed=85, bpm=92,
     # Schriftzug eines fremden Gebaeudes im Hintergrund weichzeichnen
-    blur='split[a][b];[b]crop=560:230:520:225,gblur=sigma=26[w];color=black:s=560x230:r=30,format=gray,drawbox=x=45:y=35:w=515:h=160:color=white:t=fill,gblur=sigma=16[mk];[w][mk]alphamerge[w2];[a][w2]overlay=520:225:shortest=1',
-    el=[(.9, line(1214, 'Seit 2006 in der Taxibranche.', 44)), (1.7, line(1282, f'<span style="color:{G}">Inhaber, zweite Generation im Familienbetrieb seit 1986.</span>', 36))], cta=3.0),
+    blur='split[a][b];[b]crop=560:290:520:225,gblur=sigma=40:steps=3,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*clip((X-14)/16,0,1)*clip(Y/45,0,1)*clip((290-Y)/45,0,1)'[w2];[a][w2]overlay=520:225',
+    el=[(.9, line(1214, 'Seit 2006 in der Taxibranche.', 44)), (1.7, line(1282, f'<span style="color:{G}">Inhaber. Zweite Generation, Familienbetrieb seit 1986.</span>', 34))], cta=3.0),
 }
 def main():
     vids, fonts, want = sys.argv[1], sys.argv[2], sys.argv[3:]
@@ -41,6 +41,7 @@ def main():
             kopf_oben = 1084 if r.get('unten') else 326
             h = f'<h1 style="position:absolute;left:92px;top:{kopf_oben}px;margin:0;font-weight:900;font-size:108px;line-height:1;letter-spacing:-3px;white-space:nowrap">{r["h"]}{"" if r["h"].endswith("?") else f"<span style=color:{G}>.</span>"}</h1>'
             cta = f'<div style="position:absolute;left:92px;right:92px;top:1462px;height:94px;border-radius:14px;background:{G};color:#0B0B0B;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-size:37px"><b style="font-weight:900">Online buchen</b><b style="font-weight:700">taxi-akbulut.de</b></div>'
+            kopf += '<div style="position:absolute;left:92px;top:1574px;font-weight:500;font-size:20px;color:#B9BCC4">Mit KI inszeniert</div>'
             lay = [(0, f'<div style="position:absolute;inset:0;background:{grund}"></div>{kopf}'), (.15, h)] + r['el'] + [(r['cta'], cta)]
             for i, (_, x) in enumerate(lay):
                 pg.set_content(f'<style>{face}body{{margin:0;font-family:Roboto;color:#fff}}</style>{x}'); pg.evaluate('document.fonts.ready')
