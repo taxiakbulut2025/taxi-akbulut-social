@@ -1,0 +1,19 @@
+name: Foto-Serie rendern
+on:
+  push:
+    branches: [claude/foto-serie]
+    paths: [vorlagen/foto_build.py, vorlagen/foto_quellen.json, .github/workflows/foto-serie.yml]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q playwright pillow && playwright install --with-deps chromium >/dev/null
+          mkdir -p /tmp/ph /tmp/f && (cd /tmp/f && npm init -y >/dev/null && npm i @fontsource/archivo @fontsource/roboto)
+          python3 -c "import json;[print(k,v) for k,v in json.load(open('vorlagen/foto_quellen.json')).items()]" | while read s u; do curl -sSf -o /tmp/ph/$s.jpg "$u"; done
+          python3 vorlagen/foto_build.py /tmp/ph foto-serie /tmp/f/node_modules/@fontsource
+          git config user.name "social-autopilot"; git config user.email "actions@users.noreply.github.com"
+          git add foto-serie; git diff --cached --quiet || (git commit -m "Foto-Serie gerendert" && git push)
