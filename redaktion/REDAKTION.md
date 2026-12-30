@@ -56,6 +56,7 @@
 - Bild-Posts Mo–Fr, So und Do 19:00 sind bis 02.05.2027 komplett eingeplant (`vorlagen/motive_2027.py`, Fotos in `vorlagen/foto/2027/`). Bis dahin keine weiteren Bild-Posts für diese Termine anlegen, nur Reels und LinkedIn ergänzen.
 - Yasin Akbulut im Bild (Freigabe Yasin, 29.12.2026): Higgsfield-Referenzen d7961492-7b4b-4470-b5c3-4508e6423d0b und 7c8a4c3f-9f54-45df-b343-9cf5dc2c9bf7. Hinweis im Text: „Zu sehen: Yasin Akbulut.“ Höchstens etwa 1 von 12 Bildern.
 - Jedes Fahrzeugbild einzeln in groß prüfen, nicht nur in der Übersicht: Offene Türen müssen vollständig zu sehen sein (Türblatt, Scharnier vorne), richtige Tür (Fahrgäste hinten), alle Räder, Spiegel und Lichter vorhanden (Rückmeldung Yasin, 29.12.2026).
+- Taxis immer schwarz mit gelbem Dachschild (Vorgabe Yasin, 30.12.2026), im Prompt „black German taxi, yellow roof sign“ schreiben.
 - Prüfen: Kennzeichen (TÜ A 5959 oder leer, keine Fantasiezeichen), keine fremden Automarken im Innenraum, Hände, Anzahl der Koffer.
 - Im Beitragstext: „Szenen mit KI inszeniert, mit unserem eigenen Fahrzeug.“ (eigene V-Klasse als Referenz) oder „Bild mit KI inszeniert.“ (alle anderen).
 

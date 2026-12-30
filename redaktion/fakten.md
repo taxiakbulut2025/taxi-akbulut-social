@@ -17,6 +17,8 @@ Stand: Oktober 2026.
 - V-Klasse (Business Liner): 7 Personen, 7 Koffer, 4 Handgepäck
 - V-Klasse Luxus-Liner (Chauffeurservice, Fahrzeug in den KI-Reels): nur 4 Sitze – NICHT mit 7 Personen bewerben (laut Yasin, 20.10.2026).
 
+- Farbe: Die Taxis sind schwarz (bestätigt Yasin, 30.12.2026). Nie hellelfenbeinfarbene Taxis zeigen, auch nicht als Modellauto.
+
 ## Flughafentransfer
 - 15 Festpreisstrecken zu Flughäfen.
 - Tübingen → Flughafen Stuttgart: Limousine 85 €, T-Modell 90 €, V-Klasse 95 € (Endpreise inkl. MwSt.).
