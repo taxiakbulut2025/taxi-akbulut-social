@@ -1,0 +1,25 @@
+name: Fotos schwarz holen
+on:
+  push:
+    branches: [claude/schwarze-taxen]
+    paths: [tmp-schwarz/urls.json]
+permissions:
+  contents: write
+jobs:
+  hole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow
+          python3 - <<'P'
+          import json, os, io, urllib.request
+          from PIL import Image
+          for k, u in json.load(open('tmp-schwarz/urls.json')).items():
+              r = urllib.request.Request(u, headers={'User-Agent': 'taxi-akbulut-social'})
+              im = Image.open(io.BytesIO(urllib.request.urlopen(r, timeout=60).read())).convert('RGB').resize((1080, 1920), Image.LANCZOS)
+              p = f'vorlagen/foto/{k}.jpg'; im.save(p, quality=90, optimize=True); print(p)
+          P
+          git config user.name "social-autopilot"; git config user.email "actions@users.noreply.github.com"
+          git add vorlagen/foto; git diff --cached --quiet || (git commit -m "Fotos: Taxis schwarz" && git push)
