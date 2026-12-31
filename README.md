@@ -113,8 +113,9 @@ löscht den Post nicht und postet nichts doppelt; der Lauf wird einmal rot, Fehl
 
 ### 2. Zugangsschlüssel erzeugen (nach der Freigabe)
 1. Im Reiter **Auth**: **Client ID** und **Primary Client Secret** kopieren.
-2. Unter **Auth** → „OAuth 2.0 tools“ → **Create token** → Berechtigung **`w_organization_social`** anhaken
-   (falls angeboten auch `r_organization_social`) → mit dem Admin-Konto bestätigen.
+2. Unter **Auth** → „OAuth 2.0 tools“ → **Create token** → diese vier Berechtigungen anhaken:
+   **`w_organization_social`** (Beiträge), **`w_organization_social_feed`** (Link-Kommentare), `r_organization_social`,
+   `rw_organization_admin` → mit dem Admin-Konto bestätigen.
 3. Es erscheinen ein **Access token** und – wenn LinkedIn es für die App freigibt – ein **Refresh token**.
 4. **Organisations-ID:** Seite als Admin öffnen; die Zahl in der Adresse `linkedin.com/company/12345678/admin/` ist die ID.
 
