@@ -1,4 +1,4 @@
-Testlauf 2026-12-31T11:53+01:00
+Testlauf 2026-12-31T12:05+01:00
 OK Instagram erreichbar: @taxiakbulut
 OK Posting-Berechtigung, Kontingent: [{'quota_usage': 2}]
 OK Facebook-Seite erreichbar: Taxi Akbulut Tübingen
@@ -6,5 +6,4 @@ OK Standort-Markierung möglich: Taxi Akbulut Tübingen {'city': 'Tübingen', 'c
 OK Zweites Instagram-Konto erreichbar: @xderchauffeurx (Chauffeurservice + Event-Shuttle)
 OK Posting-Berechtigung @xderchauffeurx, Kontingent: [{'quota_usage': 0}]
 OK YouTube-Kanal erreichbar: Taxi Akbulut Tübingen 
-OK LinkedIn-Zugang gültig (API-Version 202609), Refresh-Token gültig bis 2027-10-28
-OK LinkedIn-Seite erreichbar: Taxi Akbulut Tübingen
+FEHLER LinkedIn: LinkedIn-Token: 400 {"error":"invalid_grant","error_description":"The provided authorization grant or refresh token is invalid, expired or revoked."} (Refresh-Token abgelaufen? Dann in LinkedIn neu erzeugen und Secret ersetzen.)
