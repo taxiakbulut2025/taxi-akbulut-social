@@ -112,7 +112,7 @@ Geplante Posts (Themen-Tage: Mo Taxi Tübingen · Di Krankenfahrten · Mi Flugha
 2027-01-04 18:00 Mo | taxi-tuebingen  | gut-zu-wissen-tuebingen [Foto-Stil]
 2027-01-05 18:00 Di | krankenfahrten  | k07-ehrlich-was-wir-koennen [Foto-Stil]
 2027-01-05 19:00 Di | reel (ch)       | ch-neukunden-15 (@xderchauffeurx)
-2027-01-06 18:00 Mi | flughafen       | privatjet-gat [Foto-Stil]
+2027-01-06 18:00 Mi | flughafen       | flughafen-stuttgart [Foto-Stil]
 2027-01-07 18:00 Do | ferntaxi        | t08-erstes-ferntaxi-15 [Foto-Stil]
 2027-01-07 19:00 Do | chauffeurservice (ch) | c19-kein-schild (@xderchauffeurx) [Foto-Stil]
 2027-01-08 18:00 Fr | event-shuttle   | e02-hochzeit [Foto-Stil]
@@ -145,7 +145,7 @@ Geplante Posts (Themen-Tage: Mo Taxi Tübingen · Di Krankenfahrten · Mi Flugha
 2027-01-31 18:00 So | chauffeurservice | regen-draussen (@xderchauffeurx) [Foto-Stil]
 2027-02-01 18:00 Mo | taxi-tuebingen  | regen-in-tuebingen [Foto-Stil]
 2027-02-02 18:00 Di | krankenfahrten  | k09-vertrauen-bewertungen [Foto-Stil]
-2027-02-03 18:00 Mi | flughafen       | flughafen-stuttgart [Foto-Stil]
+2027-02-03 18:00 Mi | flughafen       | privatjet-gat [Foto-Stil]
 2027-02-04 18:00 Do | ferntaxi        | berlin [Foto-Stil]
 2027-02-04 19:00 Do | chauffeurservice (ch) | ch-dinner (@xderchauffeurx) [Foto-Stil]
 2027-02-05 18:00 Fr | event-shuttle   | e09-grosser-abend (@xderchauffeurx) [Foto-Stil]
