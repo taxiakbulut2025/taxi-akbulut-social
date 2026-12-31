@@ -426,10 +426,10 @@ def publish_youtube(video_path, post, caption):
 
 # ---------------- LinkedIn-Unternehmensseite ----------------
 # Zugang: entweder Refresh-Token (läuft ca. 1 Jahr) oder direkt ein Access-Token (läuft ca. 60 Tage).
-LI_CLIENT_ID = os.environ.get("LINKEDIN_CLIENT_ID", "")
-LI_CLIENT_SECRET = os.environ.get("LINKEDIN_CLIENT_SECRET", "")
-LI_REFRESH_TOKEN = os.environ.get("LINKEDIN_REFRESH_TOKEN", "")
-LI_ACCESS_TOKEN = os.environ.get("LINKEDIN_ACCESS_TOKEN", "")
+LI_CLIENT_ID = os.environ.get("LINKEDIN_CLIENT_ID", "").strip()
+LI_CLIENT_SECRET = os.environ.get("LINKEDIN_CLIENT_SECRET", "").strip()
+LI_REFRESH_TOKEN = os.environ.get("LINKEDIN_REFRESH_TOKEN", "").strip()
+LI_ACCESS_TOKEN = os.environ.get("LINKEDIN_ACCESS_TOKEN", "").strip()
 LI_ORG_ID = os.environ.get("LINKEDIN_ORG_ID", "").strip()
 LI_ENABLED = bool(LI_ORG_ID and (LI_ACCESS_TOKEN or (LI_CLIENT_ID and LI_CLIENT_SECRET and LI_REFRESH_TOKEN)))
 LI_ORG = f"urn:li:organization:{LI_ORG_ID}"
